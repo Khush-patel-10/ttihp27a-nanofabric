@@ -13,7 +13,8 @@ This is the **ttihp27a fabrication repository**. The [NanoFabric development rep
 
 ## Architecture
 
-<img width="857" height="726" alt="image" src="https://github.com/user-attachments/assets/21d962ac-209f-4701-a7a2-a53d99e716ee" />
+<img width="1362" height="1155" alt="NanoFabric V2 Router Architecture" src="https://github.com/user-attachments/assets/c14bf8ce-c28f-4d55-8e4d-81d7b1b9d479" />
+
 
 
 - Each router has two physical inputs, two outputs and one FIFO slot per input VC. Packets stay ordered within a source, destination and VC. Independent VC ownership allows flit interleaving between VCs.
