@@ -1,3 +1,6 @@
+[![GDS](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/gds.yaml/badge.svg?branch=main)](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/gds.yaml)
+[![Docs](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/docs.yaml/badge.svg?branch=main)](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/docs.yaml)
+[![Test](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/test.yaml)
 # NanoFabric V2
 
 NanoFabric is a two-router network-on-chip for one Tiny Tapeout IHP SG13G2 tile. It lets an external traffic generator compare arbitration policies, measure congestion and exercise backpressure through 24 GPIOs. Both endpoints can inject and receive a flit on the same clock.
