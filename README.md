@@ -10,13 +10,8 @@ This is the **ttihp27a fabrication repository**. The [NanoFabric development rep
 
 ## Architecture
 
-```text
-                  VC0 + VC1 in each direction
-Endpoint 0 <--> Router A =================== Router B <--> Endpoint 1
-                  |  configurable              |  round robin
-                  +------ common GPIO ---------+
-                       control and status
-```
+<img width="857" height="726" alt="image" src="https://github.com/user-attachments/assets/21d962ac-209f-4701-a7a2-a53d99e716ee" />
+
 
 - Each router has two physical inputs, two outputs and one FIFO slot per input VC. Packets stay ordered within a source, destination and VC. Independent VC ownership allows flit interleaving between VCs.
 - Router A supports round robin, weighted round robin, programmable strict priority and adaptive scheduling with aging. Router B uses round robin. Software can select one or two VCs and one or two external credits per output VC after draining the network.
