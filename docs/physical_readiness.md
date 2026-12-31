@@ -36,7 +36,7 @@ The limiting setup path ran from reset to UIO[5]. The limiting hold path was in 
 
 ## Submission checks
 
-Run `sha256sum -c docs/v2/submission.sha256` from the root. The RTL, metadata and physical config hashes come from the frozen revision. Workflow and test Makefile hashes cover the CMOS5L migration. The RTL test uses the same seven sources in the same order. Compare the submitted commit ID, resolved source list, PDK and timing constraints with the expected values after each hosted build.
+Run `sha256sum -c docs/v2/submission.sha256` from the root. The RTL and metadata hashes come from the frozen revision. The physical config selects `SYNTH_STRATEGY = AREA 0` for the SG13CMOS5L placement retry. Confirm the effective setting in the hosted Yosys step and compare its cell mix and adjusted placement area before accepting results. Workflow and test Makefile hashes cover the CMOS5L migration. The RTL test uses the same seven sources in the same order. Compare the submitted commit ID, resolved source list, PDK and timing constraints with the expected values after each hosted build.
 
 Require the following for the exact submission SHA before release.
 
