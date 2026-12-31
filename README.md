@@ -3,7 +3,7 @@
 [![Test](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/Khush-patel-10/ttihp27a-nanofabric/actions/workflows/test.yaml)
 # NanoFabric V2
 
-NanoFabric is a two-router network-on-chip for one Tiny Tapeout IHP SG13G2 tile. It lets an external traffic generator compare arbitration policies, measure congestion and exercise backpressure through 24 GPIOs. Both endpoints can inject and receive a flit on the same clock.
+NanoFabric is a two-router network-on-chip for one Tiny Tapeout IHP SG13CMOS5L tile. It lets an external traffic generator compare arbitration policies, measure congestion and exercise backpressure through 24 GPIOs. Both endpoints can inject and receive a flit on the same clock.
 
 This is the **ttihp27a fabrication repository**. The [NanoFabric development repository](https://github.com/Khush-patel-10/NanoFabric) holds the design history, prior experiments and engineering reports. All source and test dependencies specific to this design are included here.
 
@@ -40,7 +40,7 @@ Latency runs from input acceptance to output transfer. These [stream tests](http
 
 | Hosted physical implementation, run 52758820621 | Result |
 |---|---:|
-| Process / footprint / clock constraint | IHP SG13G2 130 nm / 1×1 / 20 ns |
+| Process / footprint / clock constraint | IHP SG13CMOS5L 130 nm / 1×1 / 20 ns |
 | Core / standard cells excluding fillers | 28,941.50 / 27,555.30 µm² |
 | Core utilization | 95.21% |
 | Physical cells / flip-flops | 1,972 / 164 |
@@ -76,4 +76,15 @@ Start with a slow shared clock and the datasheet packet examples. Use an FPGA or
 
 ## License and provenance
 
-This repository retains the [Apache License 2.0](LICENSE) from the [Tiny Tapeout IHP Verilog template](https://github.com/TinyTapeout/ttihp-verilog-template). NanoFabric replaces the example design, metadata, documentation and simulation harness. The physical flow comes from the [validated source revision](https://github.com/Khush-patel-10/NanoFabric/tree/88859446ff5fbf4c720387bf0625ad413e960d4c/). The template documentation and RTL test workflows were adapted for SG13G2 and Cocotb 1.8.0. The IHP PDK and simulator libraries are supplied separately by the hosted environment.
+This repository retains the [Apache License 2.0](LICENSE) from the [Tiny Tapeout IHP Verilog template](https://github.com/TinyTapeout/ttihp-verilog-template). NanoFabric replaces the example design, metadata, documentation and simulation harness. The original SG13G2 physical baseline comes from the [validated source revision](https://github.com/Khush-patel-10/NanoFabric/tree/88859446ff5fbf4c720387bf0625ad413e960d4c/). The template documentation and RTL test workflows were adapted for SG13CMOS5L and Cocotb 1.8.0. The IHP PDK and simulator libraries are supplied separately by the hosted environment.
+
+## Manufacturing PDK migration
+
+The original Phase 7K physical implementation was validated
+using IHP SG13G2. The fabrication target is now IHP SG13CMOS5L
+for shuttle compatibility.
+
+The frozen RTL architecture is unchanged. Previously reported
+SG13G2 physical metrics are historical baseline results and
+must not be interpreted as SG13CMOS5L signoff results.
+Fresh physical implementation and signoff are required.

@@ -1,14 +1,18 @@
 # NanoFabric V2 physical readiness
 
-## Frozen submission
+## SG13CMOS5L shuttle target
+
+Use the [ttihp27a workflow](../.github/workflows/gds.yaml) with `ihp-sg13cmos5l` for both hardening and documentation. The [shuttle action](https://github.com/TinyTapeout/tt-gds-action/blob/ttihp27a/action.yml) selects LibreLane (3.1.0 at review). Record the resolved action SHA, flow version and hardening PDK revision from the new run. Preserve 1×1, 20 ns and 60 µm CTS spacing. No SG13CMOS5L physical result is asserted here.
+
+## Frozen Phase 7K RTL and historical SG13G2 baseline
 
 [Hosted run 52758820621](https://github.com/Khush-patel-10/NanoFabric/actions/runs/52758820621) built corrected Phase 7K at commit `88859446ff5fbf4c720387bf0625ad413e960d4c`, tree `de34ed9ada902725a334feb172044e7491175ed4`. That run used the development repository before migration to the fabrication template. Verify the new submission commit independently after pushing it.
 
 [info.yaml](../info.yaml) selects seven ordered RTL files and `tt_um_nanofabric_v2`. The network uses two VCs, one slot per input VC, one internal credit per VC with reuse and two external credits per VC at reset. Router A has two-bit weights and three-bit ages. Runtime controls, four selectable three-bit watchdogs, credit checking and sticky errors are enabled. The extended PMU uses an eight-bit cycle counter and **one eight-bit event counter**.
 
-The [workflow](../.github/workflows/gds.yaml) targets ttihp27a with LibreLane 3.0.17. The hosted IHP SG13G2 PDK revision was `c4b8b4e5e7a05f375cca3815d51b3a37721fbf5c`. Keep the [physical configuration](../src/config.json) at 20 ns and 60 µm CTS spacing. In Phase 6 the root drove 16 loads against a limit of eight. Phase 7A run 52464488673 reduced this to four with the current spacing.
+The SG13G2 baseline used LibreLane 3.0.17. The hosted IHP SG13G2 PDK revision was `c4b8b4e5e7a05f375cca3815d51b3a37721fbf5c`. Keep the [physical configuration](../src/config.json) at 20 ns and 60 µm CTS spacing. In Phase 6 the root drove 16 loads against a limit of eight. Phase 7A run 52464488673 reduced this to four with the current spacing.
 
-## Reported physical results
+## Historical SG13G2 results only
 
 | Metric | Corrected Phase 7K |
 |---|---:|
@@ -32,7 +36,14 @@ The limiting setup path ran from reset to UIO[5]. The limiting hold path was in 
 
 ## Submission checks
 
-Run `sha256sum -c docs/v2/submission.sha256` from the root. This checks the active RTL, manifest, physical configuration and workflow against the frozen commit. The RTL test uses the same seven sources in the same order. Compare the submitted commit ID, resolved source list, PDK and timing constraints with the expected values after each hosted build.
+Run `sha256sum -c docs/v2/submission.sha256` from the root. The RTL, metadata and physical config hashes come from the frozen revision. Workflow and test Makefile hashes cover the CMOS5L migration. The RTL test uses the same seven sources in the same order. Compare the submitted commit ID, resolved source list, PDK and timing constraints with the expected values after each hosted build.
+
+Require the following for the exact submission SHA before release.
+
+- Check the generated PDK identity in `tt_submission/pdk.json`, the SG13CMOS5L standard cells, DEF template, effective routing layers and extracted corners in the hosted artifacts. Reject stale SG13G2 outputs.
+- Require legal placement, zero final routing overflow, clean DRC, LVS, antenna, fanout, capacitance and slew checks, and all Tiny Tapeout prechecks. Check setup and hold at every reported corner with nonnegative slack, zero TNS and no unexplained unconstrained paths.
+- Inspect congestion and CTS explicitly. The old design used Metal5 for horizontal routing and had 95.21% core utilization. The five-layer process removes Metal5 and TopMetal2. Recheck reset to UIO[5] and policy register hold paths.
+- Require GDS, viewer, docs, standalone RTL and functional GLS success. Verify the full GPIO network regression with the new models, including the watchdog timeout read at 3,330 ns. Verify the portal accepts this commit for ttihp27a.
 
 ## Retrieve the run
 

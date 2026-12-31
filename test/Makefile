@@ -12,7 +12,7 @@ PROJECT_SOURCES := nf_crossbar.sv nf_v2_fifo.sv nf_v2_rr.sv nf_v2_config.sv nf_v
 ifeq ($(GATES),yes)
 SIM_BUILD := sim_build/gl
 COMPILE_ARGS += -DGL_TEST -DFUNCTIONAL -DSIM
-PDK ?= ihp-sg13g2
+PDK ?= ihp-sg13cmos5l
 PDK_CELL_PREFIX := $(patsubst ihp-%,%,$(PDK))
 PDK_LIBS_REF := $(PDK_ROOT)/$(PDK)/libs.ref
 VERILOG_SOURCES += $(PDK_LIBS_REF)/$(PDK_CELL_PREFIX)_io/verilog/$(PDK_CELL_PREFIX)_io.v

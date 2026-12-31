@@ -1,4 +1,4 @@
-# NanoFabric change from the IHP template for the validated SG13G2 process.
+# NanoFabric documentation uses the same shuttle PDK as gds.yaml.
 name: docs
 
 on:
@@ -17,4 +17,4 @@ jobs:
       - name: Build docs
         uses: TinyTapeout/tt-gds-action/docs@ttihp27a
         with:
-          pdk: ihp-sg13g2
+          pdk: ihp-sg13cmos5l
